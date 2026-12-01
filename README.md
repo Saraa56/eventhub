@@ -1,63 +1,164 @@
+
 # EventHub
 
-Plataforma web para la **exploración y gestión de eventos**, diseñada para centralizar la creación, consulta y administración de eventos desde una interfaz moderna, responsive y orientada a la experiencia de usuario.
+Plataforma web para la exploración, organización y gestión de eventos, orientada a centralizar la administración de eventos, asistentes, capacidad y análisis de información.
 
-EventHub está siendo desarrollado como un **proyecto personal full-stack**, con una arquitectura modular y una evolución progresiva desde el frontend hasta la implementación del backend, persistencia de datos y funcionalidades de reportería.
+EventHub es un proyecto personal Full Stack desarrollado bajo una arquitectura modular, priorizando la reutilización de componentes, el código limpio, la experiencia de usuario y la escalabilidad.
 
-## Características principales
+## Estado del proyecto
 
-* Exploración pública de eventos.
-* Búsqueda de eventos por nombre o ciudad.
-* Filtrado por categorías.
-* Visualización detallada de eventos.
-* Registro e inicio de sesión de usuarios.
-* Rutas protegidas para usuarios autenticados.
-* Dashboard para la gestión de eventos.
-* Componentes reutilizables.
-* Diseño responsive.
-* Reportería y métricas para el análisis de eventos.
+MVP en desarrollo — Etapa de implementación del frontend.
+
+### Funcionalidades implementadas
+
+- [x] Landing page.
+- [x] Registro e inicio de sesión simulado.
+- [x] Rutas protegidas.
+- [x] Exploración de eventos.
+- [x] Búsqueda por nombre, ubicación y ciudad.
+- [x] Filtrado por categorías.
+- [x] Parámetros de búsqueda mediante URL.
+- [x] Detalle individual de eventos.
+- [x] Visualización de capacidad y ocupación.
+- [x] Componentes reutilizables.
+- [x] Design System con Tailwind CSS.
+- [x] Layout administrativo y Sidebar.
+- [x] Cierre de sesión simulado.
+
+### Funcionalidades pendientes
+
+- [ ] Dashboard con indicadores dinámicos.
+- [ ] Gestión de eventos.
+- [ ] Creación, edición y eliminación de eventos.
+- [ ] Inscripciones y control de asistentes.
+- [ ] Reportería y análisis de datos.
+- [ ] Exportación de reportes.
+- [ ] Base de datos PostgreSQL.
+- [ ] Backend con Node.js y Express.
+- [ ] API REST.
+- [ ] Autenticación y autorización real.
+- [ ] Pruebas automatizadas.
+- [ ] Docker.
+- [ ] CI/CD con GitHub Actions.
+- [ ] Despliegue.
+
+## Stack tecnológico
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS 4
+- React Router
+- Lucide React
+- React Icons
+
+### Backend — 
+
+### Base de datos — Planificada
+
+- PostgreSQL
+
+### Herramientas
+
+- Git
+- GitHub
+- Figma
+- Visual Studio Code
+- npm
+
+## Arquitectura
+
+El frontend utiliza una arquitectura modular orientada a funcionalidades (Feature-Based Architecture).
+
+```text
+frontend/
+└── src/
+    ├── assets/
+    ├── components/
+    │   ├── ui/
+    │   ├── layaout/
+    │   ├── navbar/
+    │   └── footer/
+    ├── constants/
+    ├── features/
+    │   ├── home/
+    │   ├── events/
+    │   │   ├── components/
+    │   │   ├── constants/
+    │   │   ├── data/
+    │   │   ├── types/
+    │   │   └── utils/
+    │   └── dashboard/
+    │       ├── components/
+    │       ├── constants/
+    │       └── pages/
+    ├── pages/
+    ├── routes/
+    ├── services/
+    ├── types/
+    ├── utils/
+    ├── App.tsx
+    ├── main.tsx
+    └── index.css
+```
+
+### Arquitectura Full Stack propuesta
+
+```mermaid
+flowchart TD
+    A[Frontend - React y TypeScript]
+    B[API REST - Node.js y Express]
+    C[Servicios y reglas de negocio]
+    D[Repositorio de datos]
+    E[(PostgreSQL)]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+Actualmente el frontend utiliza datos simulados. Estos serán reemplazados progresivamente por servicios HTTP conectados al backend.
+
+## Diseño UI/UX
+
+El diseño visual y funcional se encuentra documentado en Figma.
+
+[Consultar prototipo de Figma](https://www.figma.com/make/8bGLvtQuxRB7zgqZu2o9Yb/Event-management-web-app?t=iSZZYRag2zMRKApp-1)
+
 
 ## Capturas de pantalla
 
-> Agrega aquí las principales capturas del proyecto.
+<img width="1892" alt="Vista de EventHub" src="https://github.com/user-attachments/assets/da599ad3-fc39-407e-9e4d-10529c797170" />
 
-<img width="1892" height="830" alt="image" src="https://github.com/user-attachments/assets/da599ad3-fc39-407e-9e4d-10529c797170" />
+<img width="1297" alt="Interfaz de EventHub" src="https://github.com/user-attachments/assets/32f660ee-f7cb-4824-8f8f-03c06cb7727c" />
 
+<img width="1907" alt="Pantalla de EventHub" src="https://github.com/user-attachments/assets/4e420bd1-d220-4d8b-a679-10abe9c43a85" />
 
-<img width="1297" height="825" alt="image" src="https://github.com/user-attachments/assets/32f660ee-f7cb-4824-8f8f-03c06cb7727c" />
+## Instalación y ejecución
 
+### Requisitos
 
-<img width="1907" height="771" alt="image" src="https://github.com/user-attachments/assets/4e420bd1-d220-4d8b-a679-10abe9c43a85" />
+- Node.js compatible con la versión de Vite instalada.
+- npm.
+- Git.
 
-
-## Para empezar
-
-### Prerequisitos
-
-* [Node.js](https://nodejs.org/)
-* npm
-
-### Instalación
-
-Clona el repositorio:
+### Clonar el repositorio
 
 ```bash
-git clone https://github.com/Saraa56/eventhub.git
+git clone -b version2 https://github.com/Saraa56/events-hub.git
+cd events-hub/frontend
 ```
 
-Accede al proyecto:
-
-```bash
-cd eventhub
-```
-
-Instala las dependencias:
+### Instalar dependencias
 
 ```bash
 npm install
 ```
 
-Inicia el servidor de desarrollo:
+### Ejecutar en desarrollo
 
 ```bash
 npm run dev
@@ -65,102 +166,48 @@ npm run dev
 
 La aplicación estará disponible en:
 
-```text
 http://localhost:5173
+
+### Validar calidad del código
+
+```bash
+npm run lint
 ```
 
-## Arquitectura
+### Generar build de producción
 
-El frontend está organizado mediante una **arquitectura modular y basada en componentes**, buscando mantener una separación clara de responsabilidades y facilitar la escalabilidad del proyecto.
-
-```text
-src/
-├── components/
-├── pages/
-├── layouts/
-├── routes/
-├── services/
-├── utils/
-└── ...
+```bash
+npm run build
 ```
 
-La aplicación utiliza componentes reutilizables para formularios, inputs, botones, tarjetas y elementos de navegación.
+### Previsualizar el build
 
-Además, se mantiene una separación entre la interfaz, la lógica de negocio, los servicios y las utilidades para facilitar la futura integración con el backend.
+```bash
+npm run preview
+```
 
-## Stack
+## Reportería y análisis de datos
 
-### Frontend
+El proyecto contempla un módulo especializado en indicadores de gestión y análisis de información.
 
-* **React**
-* **TypeScript**
-* **Vite**
-* **Tailwind CSS**
-* **React Router**
-* **Lucide React**
+- Total de eventos.
+- Total de participaciones.
+- Ocupación promedio.
+- Capacidad disponible.
+- Eventos por categoría.
+- Eventos por ciudad.
+- Análisis de asistencia.
+- Ingresos estimados.
+- Consultas por rango de fechas.
+- Exportación de reportes.
 
-### Backend
+Los indicadores serán obtenidos mediante reglas de negocio y consultas a PostgreSQL cuando se implemente el backend.
 
-* **Node.js**
-* **Express**
-* **TypeScript**
-
-### Base de datos
-
-* **PostgreSQL**
-
-### Herramientas
-
-* **Git**
-* **GitHub**
-* **Figma**
-* **NPM**
-
-## Reportería
-
-Como parte de la evolución de EventHub, el proyecto incorporará un módulo de **reportería y análisis de datos**, orientado a obtener información útil sobre el comportamiento de los eventos.
-
-Entre las funcionalidades contempladas se encuentran:
-
-* Métricas generales de eventos.
-* Reporte de asistencia.
-* Nivel de ocupación.
-* Eventos por categoría.
-* Eventos por ciudad.
-* Registros por rango de fechas.
-* Filtros para consulta de información.
-* Exportación de reportes.
-
-## Estado del proyecto
-
-**MVP en desarrollo.**
-
-Actualmente se está construyendo el frontend y los principales flujos de navegación, autenticación y exploración de eventos.
-
-La siguiente etapa contempla la integración del backend con Node.js y Express, PostgreSQL, autenticación, persistencia de información y posteriormente el módulo de reportería.
-
-## Próximas funcionalidades
-
-* Integración frontend + backend.
-* API REST.
-* Persistencia de usuarios y eventos.
-* Autenticación y autorización.
-* Gestión completa de eventos.
-* Registro de asistentes.
-* Dashboard de métricas.
-* Reportes de asistencia y ocupación.
-* Filtros avanzados.
-* Exportación de datos.
-* Pruebas automatizadas.
-* CI/CD.
-* Despliegue.
-
-## Sobre el proyecto
-
-El diseño de la plataforma fue planteado previamente en **Figma** y el desarrollo se realiza de manera incremental, priorizando código mantenible, componentes reutilizables y una arquitectura preparada para crecer.
 
 ## Autor
 
-**Sara Otero**
+Sara Otero
 
-Ingeniería de Software
+Ingeniera de Software.
+
+
