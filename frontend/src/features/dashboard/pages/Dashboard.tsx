@@ -1,199 +1,113 @@
+
 import {
-    CiCalendarDate,
-    CiCircleCheck,
-    CiClock2,
-    CiUser
-} from "react-icons/ci";
-import { IoSearch } from "react-icons/io5";
+    CalendarDays,
+    Users,
+    Activity,
+    TrendingUp
+} from "lucide-react";
 
-import Button from "../../../components/ui/Button";
-import Input from "../../../components/ui/Input";
+import MetricCard from "../components/MetricCard";
+import RecentEvents from "../components/RecentEvents";
+import RecentActivity from "../components/RecentActivity";
 
-function Dashboard() {
+import { getDashboardMetrics } from "../utils/dashboardMetrics";
+import { events } from "../../events/data/events.mock";
+
+export default function Dashboard() {
+
+    const metrics = getDashboardMetrics(events);
+
+    const revenueEntries = Array.from(
+        metrics.revenueByCurrency.entries()
+    );
+
     return (
-        <section className="min-h-screen bg-gray-50 px-6 py-8">
-            <div className="max-w-6xl mx-auto">
+        <div className="space-y-8">
 
-                {/* Encabezado */}
-                <div className="flex justify-between items-center">
-                    <div>
-                        <h1 className="text-2xl font-bold">
-                            Dashboard
-                        </h1>
+            {/* Aviso temporal */}
+            <p className="text-xs font-mono text-accent/70">
+                Vista de demostración · Datos simulados
+            </p>
 
-                        <p className="text-gray-600">
-                            Bienvenido a EventHub, usuario
-                        </p>
-                    </div>
+            {/* Indicadores */}
+            <section
+                aria-label="Indicadores de gestión"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+            >
 
-                    <Button
-                        id="button_create_event"
-                        type="button"
-                        variant="secundario"
-                        rounded="md"
-                        className="h-10 w-30 text-xs md:text-sm lg:text-base"
-                    >
-                        Crear Evento
-                    </Button>
+                <MetricCard
+                    title="Eventos activos"
+                    value={String(metrics.activeEvents)}
+                    icon={CalendarDays}
+                    description={`${metrics.totalEvents} eventos en total`}
+                />
+
+                <MetricCard
+                    title="Asistentes totales"
+                    value={metrics.totalParticipants.toLocaleString("es-CO")}
+                    icon={Users}
+                    description="Participaciones registradas"
+                />
+
+                <MetricCard
+                    title="Ocupación promedio"
+                    value={`${metrics.averageOccupancy.toFixed(0)}%`}
+                    icon={Activity}
+                    description="Promedio por evento"
+                />
+
+                <MetricCard
+                    title="Ingresos estimados"
+                    value={
+                        revenueEntries.length > 0
+                            ? `${revenueEntries.length} monedas`
+                            : "Sin datos"
+                    }
+                    icon={TrendingUp}
+                >
+
+                    <dl className="mt-3 space-y-1 border-t border-border pt-3">
+
+                        {revenueEntries.map(([currency, amount]) => (
+
+                            <div
+                                key={currency}
+                                className="flex items-center justify-between gap-2 text-[10px] font-mono text-accent"
+                            >
+
+                                <dt>{currency}</dt>
+
+                                <dd>
+                                    {amount.toLocaleString("es-CO")}
+                                </dd>
+
+                            </div>
+
+                        ))}
+
+                    </dl>
+
+                </MetricCard>
+
+            </section>
+
+            {/* Eventos y actividad */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <div className="lg:col-span-2 min-w-0">
+
+                    <RecentEvents events={events} />
+
                 </div>
 
-                {/* Resumen */}
-                <section
-                    id="resumen-eventos"
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 "
-                >
+                <div className="min-w-0">
 
-                    <article
-                        id="eventos-create"
-                        className="bg-white border border-gray-100 shadow-sm rounded-2xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200"
-                    >
-                        <div className="justify-between items-center mb-2 flex">
-                            <h3 className="text-gray-600 text-xs my-1 font-bold tracking-wide uppercase">
-                                Eventos creados
-                            </h3>
+                    <RecentActivity />
 
-                            <CiCalendarDate className="w-6 h-6 text-cyan-600 rounded-md bg-cyan-100 opacity-75" />
-                        </div>
-
-                        <p className="text-gray-800 font-bold text-3xl">
-                            24
-                        </p>
-
-                        <small className="text-green-600 font-semibold">
-                            +3 este mes
-                        </small>
-                    </article>
-
-                    <article
-                        id="eventos-proximos"
-                        className="bg-white border border-gray-100 shadow-sm rounded-2xl p-4 hadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200"
-                    >
-                        <div className="justify-between items-center mb-2 flex">
-                            <h3 className="text-gray-600 text-xs my-1 font-bold tracking-wide uppercase">
-                                Próximos eventos
-                            </h3>
-
-                            <CiClock2 className="w-6 h-6 text-cyan-600 rounded-md bg-cyan-100 opacity-75" />
-                        </div>
-
-                        <p className="text-gray-800 font-bold text-3xl">
-                            8
-                        </p>
-
-                        <small className="text-green-600 font-semibold">
-                            +2 esta semana
-                        </small>
-                    </article>
-
-                    <article
-                        id="participacion"
-                        className="bg-white border border-gray-100 shadow-sm rounded-2xl p-4 hadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200"
-                    >
-                        <div className="justify-between items-center mb-2 flex">
-                            <h3 className="text-gray-600 text-xs my-1 font-bold tracking-wide uppercase">
-                                Participantes
-                            </h3>
-
-                            <CiUser className="w-6 h-6 text-cyan-600 rounded-md bg-cyan-100 opacity-75" />
-                        </div>
-
-                        <p className="text-gray-800 font-bold text-3xl">
-                            12.4k
-                        </p>
-
-                        <small className="text-green-600 font-semibold">
-                            +13% vs mes anterior
-                        </small>
-                    </article>
-
-                    <article
-                        id="eventos-finalizados"
-                        className="bg-white border border-gray-100 shadow-sm rounded-2xl p-4 hadow-sm hover:shadow-md hover:-translate-y-0.5 transition duration-200"
-                    >
-                        <div className="justify-between items-center mb-2 flex">
-                            <h3 className="text-gray-600 text-xs my-1 font-bold tracking-wide uppercase">
-                                Eventos finalizados
-                            </h3>
-
-                            <CiCircleCheck className="w-6 h-6 text-cyan-600 rounded-md bg-cyan-100 opacity-75" />
-                        </div>
-
-                        <p className="text-gray-800 font-bold text-3xl">
-                            16
-                        </p>
-
-                        <small className="text-green-600 font-semibold">
-                            60% completados
-                        </small>
-                    </article>
-
-                </section>
-
-                {/* Búsqueda y filtros */}
-                <section
-                    id="busqueda-eventos"
-                    className="flex flex-col md:flex-row items-center justify-between gap-4 mt-8"
-                >
-                    <div className="w-full md:flex-1 md:max-w-md relative">
-                        <Input
-                            type="search"
-                            id="search_events"
-                            placeholder="Buscar eventos"
-                            value=""
-                            onChange={() => {}}
-                            error=""
-                            icon={IoSearch}
-                        />
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 mt-4 md:mt-0">
-
-                        <Button
-                            id="button_filter_todos"
-                            type="button"
-                            variant="secundario"
-                            rounded="full"
-                            className="w-auto px-5 py-2"
-                        >
-                            Todos
-                        </Button>
-
-                        <Button
-                            id="button_filter_proximos"
-                            type="button"
-                            variant="secundario"
-                            rounded="full"
-                            className="w-auto px-5 py-2"
-                        >
-                            Próximos
-                        </Button>
-
-                        <Button
-                            id="button_filter_activos"
-                            type="button"
-                            variant="secundario"
-                            rounded="full"
-                            className="w-auto px-5 py-2"
-                        >
-                            Activos
-                        </Button>
-
-                        <Button
-                            id="button_filter_finalizados"
-                            type="button"
-                            variant="secundario"
-                            rounded="full"
-                            className="w-auto px-5 py-2"
-                        >
-                            Finalizados
-                        </Button>
-
-                    </div>
-                </section>
+                </div>
 
             </div>
-        </section>
+
+        </div>
     );
 }
-
-export default Dashboard;
