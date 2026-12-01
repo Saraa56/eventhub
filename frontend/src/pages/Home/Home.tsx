@@ -15,7 +15,7 @@ export default function Home() {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {events.slice(0, MAX_CARDS).map((event) => (
                         <EventCard
-                            key={event.title}
+                            key={event.id}
                             event={event}
                         />
                     ))}

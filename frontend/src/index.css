@@ -1,5 +1,58 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", serif;
+    /* Tipografías */
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "DM Mono", monospace;
+
+    /* Colores principales */
+    --color-background: #060203;
+    --color-foreground: #F0EAE4;
+
+    --color-card: #100608;
+    --color-popover: #160A0B;
+
+    --color-primary: #351C1D;
+    --color-primary-hover: #4A2728;
+    --color-primary-foreground: #F0EAE4;
+
+    --color-secondary: #1C0E0F;
+    --color-secondary-foreground: #C4B8B0;
+
+    --color-muted: #180C0D;
+    --color-muted-foreground: #7A6E68;
+
+    --color-accent: #B5A89E;
+    --color-destructive: #8B1A1A;
+
+    /* Bordes */
+    --color-border: rgb(181 168 158 / 10%);
+    --color-border-strong: #5C2E30;
+
+    /* Sidebar */
+    --color-sidebar: #0C0506;
+    --color-sidebar-foreground: #F0EAE4;
+
+    /* Gráficas */
+    --color-chart-1: #351C1D;
+    --color-chart-2: #B5A89E;
+    --color-chart-3: #5C2E30;
+    --color-chart-4: #7A6E68;
+    --color-chart-5: #C4B8B0;
+
+    --color-highlight: #E07856;
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground font-sans;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
 }

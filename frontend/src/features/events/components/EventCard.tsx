@@ -1,20 +1,35 @@
 import type { Event } from "../types/event.types";
+import { getEventCapacity } from "../utils/eventCapacity";
 
 interface EventCardProps {
     event: Event;
 }
 
 export function EventCard({ event }: EventCardProps) {
-    const percentage = (event.participants / event.capacity) * 100;
+    const {
+    occupancy: percentage,
+    progressWidth
+} = getEventCapacity(
+    event.participants,
+    event.capacity
+);
 
     return (
         <article className="overflow-hidden rounded-md border border-[#B5A89E]/20 bg-[#100605] text-[#F0EAE4]">
 
-            <img
-                src={event.image}
-                alt={event.title}
-                className="h-56 w-full object-cover"
-            />
+            {event.image ? (
+                <img
+                    src={event.image}
+                    alt={event.title}
+                    className="h-56 w-full object-cover"
+                />
+            ) : (
+                <div className="h-56 w-full flex items-center justify-center bg-[#180C0D]">
+                    <span className="text-sm text-[#B5A89E]">
+                        Imagen no disponible
+                    </span>
+                </div>
+            )}
 
             <div className="p-6">
 
@@ -28,11 +43,11 @@ export function EventCard({ event }: EventCardProps) {
                 </h3>
 
                 <time className="mt-3 block">
-                    {event.date}
+                    {event.date} - {event.time}
                 </time>
 
                 <p className="mt-2">
-                    {event.location}
+                    {event.location}, {event.city}
                 </p>
 
                 <div className="mt-6">
@@ -47,7 +62,7 @@ export function EventCard({ event }: EventCardProps) {
                     <div className="mt-2 h-2 w-full rounded-full bg-[#351C1D]">
                         <div
                             className="h-full rounded-full bg-[#E07856]"
-                            style={{ width: `${percentage}%` }}
+                            style={{ width: `${progressWidth}%` }}
                         />
                     </div>
 

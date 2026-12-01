@@ -17,6 +17,7 @@ const ROUNDED_STYLES = {
 
 
 interface ButtonProps {
+  ariaPressed?: boolean;
   children?: ReactNode;
   id: string;
   className?: string;
@@ -28,6 +29,7 @@ interface ButtonProps {
 }
 
 export default function Button({
+  ariaPressed,
   children,
   id,
   className,
@@ -40,6 +42,7 @@ export default function Button({
   return (
     <button
       id={id}
+      aria-pressed={ariaPressed}
       className={`
         ${ROUNDED_STYLES[rounded]}
         text-sm font-semibold

@@ -1,5 +1,6 @@
 import Button from "../../../components/ui/Button";
 import type { Event } from "../../events/types/event.types";
+import { getEventCapacity } from "../../events/utils/eventCapacity";
 
 
 interface EventCardProps {
@@ -8,7 +9,11 @@ interface EventCardProps {
 
 
 export function OrganizerSection({ event }: EventCardProps) {
-    const percentage = (event.participants / event.capacity) * 100;
+    const {
+        occupancy: percentage    } = getEventCapacity(
+        event.participants,
+        event.capacity
+    );
     return (
         <section className="grid border-y border-border bg-[#100605]  py-5">
             <div className="text-[#F0EAE4] ">
@@ -56,11 +61,11 @@ export function OrganizerSection({ event }: EventCardProps) {
                 </h3>
 
                 <time className="mt-3 block">
-                    {event.date}
+                    {event.date} - {event.time}
                 </time>
 
                 <p className="mt-2">
-                    {event.location}
+                    {event.location}, {event.city}
                 </p>
 
                 <div className="mt-6">
